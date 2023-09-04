@@ -28,3 +28,11 @@ alias ggraph='git log --oneline --graph --decorate'
 alias -g B='"$(git_branch)"'
 alias gsw='git switch B'
 ```
+```
+# fzf
+export FZF_DEFAULT_COMMAND='rg --files --hidden --follow --glob "!.git/*"'
+export FZF_DEFAULT_OPTS='--height 50% --exact --reverse --border'
+export FZF_COMPLETION_TRIGGER="**"
+alias fz='fzf'
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+```
