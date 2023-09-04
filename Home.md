@@ -12,6 +12,10 @@
 
 ```
 
+```
+## common docker container selector
+alias -g DC='`docker ps | tail -n +2 | fzf | cut -d" " -f1`'
+```
 
 ```
 # git setting
