@@ -11,3 +11,16 @@
         rs = !git df | xargs git reset --
 
 ```
+
+
+```
+# git setting
+function git_branch() {
+  git branch -v| fzf --no-sort | awk '{ print substr($0, 2)}' | awk '{print $1}'
+}
+
+alias g='git'
+alias ggraph='git log --oneline --graph --decorate'
+alias -g B='"$(git_branch)"'
+alias gsw='git switch B'
+```
