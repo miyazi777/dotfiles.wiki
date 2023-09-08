@@ -15,6 +15,15 @@
 ```
 ## common docker container selector
 alias -g DC='`docker ps | tail -n +2 | fzf | cut -d" " -f1`'
+
+## common docker container selector
+alias -g DC='`docker ps | tail -n +2 | fzf | cut -d" " -f1`'
+alias -g DCA='`docker ps -a | tail -n +2 | fzf | cut -d" " -f1`'
+alias -g DI='$(docker images | tail -n +2 | fzf | awk "{print \$1\":\"\$2}")'
+
+alias dex='docker exec -it DC /bin/bash'
+alias dlog='docker logs DC'
+
 ```
 
 ```
