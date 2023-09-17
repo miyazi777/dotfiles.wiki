@@ -1,4 +1,18 @@
 ```
+
+		_, err := testcli(me.Email).GetPopulation(ctx, params)
+		var e *ogen.ErrorStatusCode
+		if !errors.As(err, &e) {
+			t.Fatalf("received unexpected response: err=%+v", err)
+		}
+		if e.StatusCode != http.StatusNotFound {
+			t.Errorf("expected error to be of type *population.GetPopulationNotFound, got %T", err)
+		}
+```
+
+
+
+```
 [alias]
 	co = checkout
 	sw = !git branch -v| fzf --no-sort | awk '{ print substr($0, 2)}' | awk '{print $1}' | xargs git co
