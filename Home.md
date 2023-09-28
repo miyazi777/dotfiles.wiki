@@ -1,3 +1,20 @@
+https://github.com/mollifier/anyframe
+
+```
+#### gcp project switcher
+function anyframe-widget-execute-gcp-project() {
+  gcloud config configurations list | tail -n +2 \
+  | anyframe-selector-auto \
+  | awk '{print $1}' \
+  | anyframe-action-execute gcloud config configurations activate
+}
+zle -N anyframe-widget-execute-gcp-project
+alias gcp=anyframe-widget-execute-gcp-project
+
+```
+
+
+
 ```
 
 		_, err := testcli(me.Email).GetPopulation(ctx, params)
